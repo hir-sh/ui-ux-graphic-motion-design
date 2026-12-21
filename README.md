@@ -38,6 +38,7 @@ Start with your host’s invocation above, then add a brief.
 | [Visual design](references/visual.md) | Typography, composition, spacing, imagery, [color, gradients and surface geometry](references/surfaces.md) |
 | [Social graphics](references/social.md) | Campaign identity, crops, safe areas, accessible copy and delivery |
 | [Motion](references/motion.md) | Staging, continuity, timing, kinetic type, reduced motion and playback |
+| [Defaults audit](references/defaults-audit.md) | Which elements are inherited defaults rather than decisions, and what subject-specific element replaces them |
 
 ## Checks and review
 
@@ -49,4 +50,4 @@ To try the contrast checker, run this from the repository root.
 python3 scripts/contrast.py fff 15605a 13766a
 ```
 
-When the host supports delegation and permits it, a fresh reviewer assesses the brief, hierarchy, craft, use, access and delivery. The main agent verifies findings, revises the work and reruns the affected checks. The [review loop](references/review.md) stops when there is no useful change left or after three rounds. Without delegation, the agent identifies its review as a self-check. Automated checks cover specific properties and cannot certify usability or accessibility.
+Before the scored review, a one-pass defaults audit asks which prominent elements are inherited defaults rather than decisions, and what drawn from the subject replaces each confirmed one. It is a set of tests, not a ban list. When the host supports delegation and permits it, a fresh reviewer then assesses the brief, hierarchy, craft, use, access and delivery. The main agent verifies findings, revises the work and reruns the affected checks. The [review loop](references/review.md) stops when there is no useful change left or after three rounds. Without delegation, the agent identifies its review as a self-check. Automated checks cover specific properties and cannot certify usability or accessibility.
