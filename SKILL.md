@@ -1,6 +1,6 @@
 ---
 name: ui-ux-graphic-motion-design
-description: Design, implement, refine, or critique visual work for UI and UX, websites, landing pages, mobile apps, Bento and admin dashboards, posters, social posts, Instagram Reels, and motion graphics. Use for art direction, layout, typography, color, interaction patterns, deep interaction testing, accessible states, animation, programmatic design checks, a defaults-versus-decisions audit, and independent scored review. Skip for code-only changes with no design decisions.
+description: Design, implement, refine, or critique visual work for UI and UX, websites, landing pages, mobile apps, Bento and admin dashboards, posters, social posts, Instagram Reels, and motion graphics. Use for art direction, layout, typography, color, interaction patterns, deep interaction testing, accessible states, animation, web implementation details, programmatic design checks, a defaults-versus-decisions audit, and independent scored review. Skip for code-only changes with no design decisions.
 ---
 
 # UI, UX, Graphic & Motion Design
@@ -27,6 +27,7 @@ Use the smallest set that covers the decisions. For a new composition start with
 | UI feel, hover, tooltips, submenus, expanding detail and spatial continuity | [Interaction feedback](references/feedback.md) and [exercising real paths](references/checks.md) |
 | Posters, Instagram posts, carousels, covers, crops and Reel delivery | [Graphic and social formats](references/social.md) |
 | Transitions, microinteractions, animated graphics, timing, reduced motion and playback | [Motion design](references/motion.md) |
+| Implementing web UI: stable geometry, optical text, fluid sizing, truncation, gap ownership, translucent surfaces | [Implementation details](references/implementation.md) |
 | Inherited defaults versus deliberate decisions before review | [Defaults audit](references/defaults-audit.md) |
 
 Combine by task. A Reel needs social and motion. An animated settings dialog needs interaction and motion. Follow links to external sources for evidence or to verify changing specs as needed. Treat standards within their stated scope, platform guidance within its ecosystem, and aesthetic recipes as starting points to test.

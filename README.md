@@ -38,6 +38,7 @@ Start with your host’s invocation above, then add a brief.
 | [Visual design](references/visual.md) | Typography, composition, spacing, imagery, [color, gradients and surface geometry](references/surfaces.md) |
 | [Social graphics](references/social.md) | Campaign identity, crops, safe areas, accessible copy and delivery |
 | [Motion](references/motion.md) | Staging, continuity, timing, kinetic type, reduced motion and playback |
+| [Implementation details](references/implementation.md) | CSS techniques that protect the design: stable geometry across states, optical text trimming, fluid sizing, gap ownership and translucent-surface fallbacks |
 | [Defaults audit](references/defaults-audit.md) | Which elements are inherited defaults rather than decisions, and what subject-specific element replaces them |
 
 ## Checks and review
