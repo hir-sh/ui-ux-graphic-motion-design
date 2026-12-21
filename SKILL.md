@@ -1,13 +1,13 @@
 ---
 name: ui-ux-graphic-motion-design
-description: Design, implement, refine, or critique visual work for UI and UX, websites, landing pages, mobile apps, Bento and admin dashboards, posters, social posts, Instagram Reels, and motion graphics. Use for art direction, layout, typography, color, interaction patterns, deep interaction testing, accessible states, animation, programmatic design checks, and independent scored review. Skip for code-only changes with no design decisions.
+description: Design, implement, refine, or critique visual work for UI and UX, websites, landing pages, mobile apps, Bento and admin dashboards, posters, social posts, Instagram Reels, and motion graphics. Use for art direction, layout, typography, color, interaction patterns, deep interaction testing, accessible states, animation, programmatic design checks, a defaults-versus-decisions audit, and independent scored review. Skip for code-only changes with no design decisions.
 ---
 
 # UI, UX, Graphic & Motion Design
 
 Make the audience's next observation or action deliberate. Preserve the user's medium, facts, brand, accessibility needs and deliverable. Use the existing design system and assets where appropriate. Apply this alongside the tools for the requested format.
 
-**Before delivery**, use the [checks](references/checks.md) and [independent review loop](references/review.md) below. If you are the delegated reviewer, perform only the review, return the requested scorecard and stop. Never spawn another reviewer.
+**Before delivery**, use the [checks](references/checks.md), [defaults audit](references/defaults-audit.md) and [independent review loop](references/review.md) below. If you are the delegated auditor or reviewer, perform only that pass, return the requested report and stop. Never spawn another auditor or reviewer.
 
 ## Use the current host
 
@@ -27,6 +27,7 @@ Use the smallest set that covers the decisions. For a new composition start with
 | UI feel, hover, tooltips, submenus, expanding detail and spatial continuity | [Interaction feedback](references/feedback.md) and [exercising real paths](references/checks.md) |
 | Posters, Instagram posts, carousels, covers, crops and Reel delivery | [Graphic and social formats](references/social.md) |
 | Transitions, microinteractions, animated graphics, timing, reduced motion and playback | [Motion design](references/motion.md) |
+| Inherited defaults versus deliberate decisions before review | [Defaults audit](references/defaults-audit.md) |
 
 Combine by task. A Reel needs social and motion. An animated settings dialog needs interaction and motion. Follow links to external sources for evidence or to verify changing specs as needed. Treat standards within their stated scope, platform guidance within its ecosystem, and aesthetic recipes as starting points to test.
 
@@ -53,8 +54,9 @@ Scale this adaptation of the [Design Council Double Diamond](https://www.designc
 For design work created, changed or evaluated with this skill, apply this process once across the assignment before the final answer. Follow user limits and opt-outs. For a simple informational question without a design to assess, answer directly.
 
 1. **Measure.** Run the applicable [programmatic checks](references/checks.md) against the actual candidate, including existing project tests. Inspect the proofs below. Fix and retest confirmed failures. Keep measured results separate from heuristics.
-2. **Get an independent critique.** Follow the [review protocol and rubric](references/review.md). Explicitly spawn a fresh specialist sub-agent with isolated context for each round when supported and authorized. Give it the actual artifact, brief, relevant skill guidance and current evidence. Require scores with observations for brief, hierarchy, craft, use, access and delivery. Keep sole editing responsibility with the main agent. If delegation is unavailable, perform and disclose a self-review.
-3. **Act on evidence.** Validate the scorecard with [review.py](scripts/review.py), or apply the same rules manually if execution is unavailable. Adjudicate findings, fix confirmed issues and rerun affected checks. Request another review only after a material change worth verifying. Stop when accepted, stalled, or after **at most three rounds total**. Keep the strongest verified version. Report actual coverage, scores and outstanding limitations concisely. A clean tool report alone cannot certify visual quality.
+2. **Audit the defaults.** Run the [defaults audit](references/defaults-audit.md) once: which prominent elements are inherited defaults rather than decisions, and what subject-specific element replaces each confirmed one? Prefer a fresh sub-agent; otherwise disclose a self-audit. Adjudicate findings, fix confirmed defaults and rerun affected checks. The audit does not score and does not count as a review round.
+3. **Get an independent critique.** Follow the [review protocol and rubric](references/review.md). Explicitly spawn a fresh specialist sub-agent with isolated context for each round when supported and authorized. Give it the actual artifact, brief, relevant skill guidance and current evidence. Require scores with observations for brief, hierarchy, craft, use, access and delivery. Keep sole editing responsibility with the main agent. If delegation is unavailable, perform and disclose a self-review.
+4. **Act on evidence.** Validate the scorecard with [review.py](scripts/review.py), or apply the same rules manually if execution is unavailable. Adjudicate findings, fix confirmed issues and rerun affected checks. Request another review only after a material change worth verifying. Stop when accepted, stalled, or after **at most three rounds total**. Keep the strongest verified version. Report actual coverage, scores and outstanding limitations concisely. A clean tool report alone cannot certify visual quality.
 
 ### Match the proof to the medium
 
@@ -68,7 +70,7 @@ For design work created, changed or evaluated with this skill, apply this proces
 | --- | --- | --- |
 | Everything shouts | Remove competing accents and equally bold headings. Keep contrast readable. | The eye finds the intended entry, then the next item. |
 | Meaning disappears without boxes | Re-group by task, align edges and vary gaps. Restore boundaries where containment matters. | Labels still belong to the correct values and actions. |
-| Looks polished but interchangeable | Replace the most prominent generic element with specific language, evidence, imagery or a motif drawn from the subject. | Cover the logo. What still identifies this work? |
+| Looks polished but interchangeable | Run the [defaults audit](references/defaults-audit.md). Replace the largest generic cluster with specific language, evidence, imagery or a motif drawn from the subject. | Cover the logo. What still identifies this work? |
 | Fits the mockup only | Test real extremes, then change wrapping, order, disclosure or crop before shrinking type. | No lost task, fact, subject, focus ring or caption. |
 | Motion delays the task | Let feedback begin immediately. Overlap related movement, shorten travel and remove waits. | Repeat, interrupt and try reduced motion or muted playback as applicable. |
 
