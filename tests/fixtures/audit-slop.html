@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Slop fixture</title>
+<style>
+  body{font-family:Inter,system-ui,sans-serif;margin:0;background:linear-gradient(135deg,#fdf6ec,#f3e8ff);color:#222}
+  .hero{text-align:center;padding:64px 24px;background:radial-gradient(circle at 50% 0,#c4b5fd55,transparent 60%)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:#7c3aed}
+  h1{font-family:Georgia,serif;font-size:52px} h1 em{color:#7c3aed}
+  .sub{font-size:17px;color:#555}.small{font-size:13px;color:#888}.tiny{font-size:10px;color:#aaa}
+  .pill{display:inline-block;border-radius:999px;background:#ede9fe;color:#6d28d9;padding:4px 12px;font-size:12px;margin:2px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:24px}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 10px 30px #0002;padding:20px}
+  .card .card{border-radius:14px;box-shadow:0 4px 14px #0001}
+  .card .card .card{border-radius:10px}
+  .icon{width:22px;height:22px;color:#7c3aed}
+  .btn{background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;border:0;border-radius:999px;padding:12px 26px;box-shadow:0 8px 20px #7c3aed55}
+  .fake{cursor:pointer;color:#2563eb}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite;display:inline-block}
+  @keyframes pulse{50%{opacity:.3}}
+  .stats{font-size:28px;font-weight:700}.stats span{font-size:14px;color:#666}
+  .offset{margin-left:3px}
+</style></head>
+<body>
+  <section class="hero">
+    <p class="eyebrow">✦ Introducing the future</p>
+    <h1>Elevate your <em>workflow</em></h1>
+    <p class="sub">The all-in-one platform teams love.</p>
+    <span class="pill">New</span><span class="pill">AI-powered</span><span class="pill">Beta</span>
+    <span class="pill">Pro</span><span class="pill">Fast</span><span class="pill">Secure</span>
+    <span class="pill">Loved</span><span class="pill">Global</span>
+    <p><button class="btn">Get started →</button> <span class="fake">Watch the film</span></p>
+    <p class="stats">10,000+ teams · 99.9% uptime · 3x faster <span>than the old way</span></p>
+    <p class="small"><span class="dot"></span> 2,400 people online now</p>
+  </section>
+  <section class="grid">
+    <div class="card"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5 4 2 7-7-4-7 4 2-7-5-4h7z" fill="currentColor"/></svg>
+      <h3>Blazing fast</h3><p class="small">Speed you can feel.</p>
+      <div class="card"><div class="card"><p class="tiny">Nested detail</p></div></div></div>
+    <div class="card offset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg>
+      <h3>Secure by design</h3><p class="small">Enterprise-grade.</p></div>
+    <div class="card"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="currentColor"/></svg>
+      <h3>Scales with you</h3><p class="small">From 1 to 1,000,000.</p></div>
+  </section>
+  <p class="tiny" style="text-align:center">Trusted by 500+ companies · 4.9/5 rating · 24/7 support</p>
+  <div style="padding:0 24px"><p class="small">Aligned row one</p><p class="small offset">Almost aligned row two</p></div>
+</body></html>

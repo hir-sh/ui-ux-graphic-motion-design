@@ -18,6 +18,10 @@ Prefer a fresh sub-agent with isolated context, using the host mechanism in the 
 
 The audit is one pass. It does not count as a review round, and it does not loop. The main agent adjudicates, fixes what is confirmed, reruns affected checks, and only then requests the scored review on the cleaned candidate. Do not pass the audit report to the reviewer; fresh eyes should meet the work, not the audit.
 
+## Start from measured signals where available
+
+For web work, run `web-check.cjs --audit` first (see [checks](checks.md)) and give the auditor its signals: font-size and color counts, eyebrow candidates, pill badges, card nesting, gradients, inert affordances, infinite animations, near-miss edges and numeric claims. Sensors find candidates; they do not judge them. Every flagged signal needs a disposition in the report — keep, justify, remove or replace, with a reason — and the review script enforces that none is silently ignored. Unflagged inventories still inform the stack test: several counts just under their thresholds can cluster into the same generic whole.
+
 ## The five tests
 
 Apply these to the most prominent elements first: the opening composition, headline treatment, imagery, containers, copy claims, data displays and motion.
@@ -51,7 +55,7 @@ Return at most five findings, ordered by consequence, plus two summary lines. Ea
 - **Replacement:** the subject-specific alternative when replacing, or the reason when keeping.
 - **Test:** how to check the change, such as the swap test at thumbnail size or the first read without the logo.
 
-Close with the **strongest specific gesture** already present, so revision protects it, and the **largest generic cluster**, so revision starts where interchangeability is loudest. A clean report is a valid result; never manufacture findings to justify the pass.
+Record one disposition per flagged sensor signal as `audit_dispositions` in the review JSON, so [review.py](../scripts/review.py) can verify none was ignored. Close with the **strongest specific gesture** already present, so revision protects it, and the **largest generic cluster**, so revision starts where interchangeability is loudest. A clean report is a valid result; never manufacture findings to justify the pass.
 
 ## Adjudication
 

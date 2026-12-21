@@ -63,6 +63,14 @@ def main():
     reports = [json.loads(p.read_text(encoding="utf-8")) for p in args.rounds]
     scores, untested, issues = [validate(r) for r in reports][-1]
     failures, errors = [], []
+    dispositions = reports[-1].get("audit_dispositions", [])
+    require(isinstance(dispositions, list), "audit_dispositions must be an array")
+    disposed = set()
+    for i, item in enumerate(dispositions):
+        require(isinstance(item, dict) and text(item.get("signal")) and text(item.get("reason"))
+                and item.get("verdict") in ("keep", "justify", "remove", "replace"),
+                f"incomplete audit disposition {i+1}")
+        disposed.add(item["signal"])
     for path in args.check:
         data = json.loads(path.read_text(encoding="utf-8"))
         require(isinstance(data, dict) and data.get("tool") in ("web-check", "media-check", "layout-check") and
@@ -70,6 +78,10 @@ def main():
                 f"{path} is not a check report")
         failures.extend(data["failures"])
         errors.extend(data["errors"])
+        for run in data.get("runs", []):
+            for signal in run.get("signals", []):
+                if signal.get("flagged") and signal.get("signal") not in disposed:
+                    failures.append("missing audit disposition: " + str(signal.get("signal")))
     previous = [r["findings"] for r in reports[:-1]]
     repeated = bool(issues) and any(reports[-1]["findings"] == f for f in previous)
     if len(reports) == 3:
