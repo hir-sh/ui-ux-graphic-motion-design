@@ -36,7 +36,7 @@ Prefer `clamp()` over jumps at breakpoints for display type and major spacing: a
 
 - Set the correct `lang` on the document; it drives hyphenation, quotation marks and screen-reader pronunciation. In narrow columns add `hyphens: auto` so long words break instead of overflowing. Use `text-wrap: balance` on short headings so lines break by meaning.
 - Truncate file names in the middle so the extension stays visible: a flex row where the name part shrinks with ellipsis and the extension does not shrink.
-- Clamp card titles to two lines with `line-clamp` only when the full text remains available in the detail view and to assistive technology. Never clamp away information the card exists to convey.
+- Clamp card titles to two lines only when the full text remains available in the detail view and to assistive technology. Use the prefixed form that ships today — `display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden` — on the text element itself, not a flex or grid container. The unprefixed `line-clamp` is specified but not yet in stable browsers, so written alone it silently does nothing; layer it on as an enhancement if wanted. Never clamp away information the card exists to convey.
 
 ## Give every gap one owner
 
