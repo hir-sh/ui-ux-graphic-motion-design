@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI, UX, Graphic & Motion Design"
+  short_description: "Design and critique interfaces, graphics, and motion"
+  default_prompt: "Use $ui-ux-graphic-motion-design to design or refine this piece for its audience, then run appropriate checks and a scored design review."
