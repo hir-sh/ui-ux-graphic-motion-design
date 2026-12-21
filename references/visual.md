@@ -44,6 +44,8 @@ For a family of pieces, decide what stays recognizable and what changes. Keep th
 
 **Use whitespace deliberately.** Separate sections with a pause, keep a control near its consequence and leave open space in front of a moving subject. In dense work, reclaim oversized outer padding before compressing the gaps that distinguish records. Let an image bleed past the grid for emphasis while its caption returns to the grid. Avoid near misses where two edges almost align or barely touch.
 
+**Run a precision pass before delivery.** Inspect the rendered result at delivery size and enlarged. Hunt near misses: edges that almost align, gaps that are almost equal, icons or glyphs that are mathematically centered but optically off, line breaks that strand a word, and hover or focus colors that almost match their resting state. Nobody names these choices, but their absence is felt as carelessness. For each near miss, either align it exactly or make the difference unmistakably intentional. In responsive work, fix the relationship — a shared edge, an equal gap role, a common baseline — rather than an absolute pixel value at one width, then recheck neighboring sizes and states so the fix survives them.
+
 ## Choose type with a specimen
 
 Prepare actual copy in the intended language. Include the longest title, a compact label, a paragraph, a price, an identifier, accents and punctuation where relevant. Render candidate families at their final sizes and weights.
