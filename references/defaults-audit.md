@@ -20,7 +20,7 @@ The audit is one pass. It does not count as a review round, and it does not loop
 
 ## Start from measured signals where available
 
-For web work, run `web-check.cjs --audit` first (see [checks](checks.md)) and give the auditor its signals: font-size and color counts, eyebrow candidates, pill badges, card nesting, gradients, inert affordances, infinite animations, near-miss edges and numeric claims. Sensors find candidates; they do not judge them. Every flagged signal needs a disposition in the report — keep, justify, remove or replace, with a reason — and the review script enforces that none is silently ignored. Unflagged inventories still inform the stack test: several counts just under their thresholds can cluster into the same generic whole.
+For web work, take the audit signals from the `web-check.cjs` report (see [checks](checks.md)) and give them to the auditor: font-size and color counts, eyebrow candidates, pill badges, card nesting, gradients, inert affordances, infinite animations, near-miss edges and numeric claims. Sensors find candidates; they do not judge them. Every flagged signal needs a disposition in the report — keep, justify, remove or replace, with a reason — and the review script enforces that none is silently ignored. Unflagged inventories still inform the stack test: several counts just under their thresholds can cluster into the same generic whole.
 
 ## The five tests
 

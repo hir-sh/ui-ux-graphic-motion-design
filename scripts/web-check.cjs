@@ -16,9 +16,9 @@ function dependency(name) {
 function options() {
   const str = {type:'string'}, multi = {...str, multiple:true}, flag = {type:'boolean'};
   const {values:v, positionals:p} = parseArgs({allowPositionals:true, options:{
-    out:str, flow:str, touch:flag, tiles:str, 'in-view':multi, trigger:str, modal:str, viewport:multi, text:multi, ready:str, reduced:flag, spacing:flag, audit:flag, help:flag
+    out:str, flow:str, touch:flag, tiles:str, 'in-view':multi, trigger:str, modal:str, viewport:multi, text:multi, ready:str, reduced:flag, spacing:flag, audit:flag, 'no-audit':flag, help:flag
   }});
-  const usage = 'node web-check.cjs FILE_OR_LOCAL_URL --out NEW_DIR [--viewport 390x844] [--text COPY] [--ready SELECTOR] [--spacing] [--reduced] [--in-view SELECTOR] [--trigger SELECTOR --modal SELECTOR] [--flow STEPS.json] [--touch] [--tiles SELECTOR] [--audit]';
+  const usage = 'node web-check.cjs FILE_OR_LOCAL_URL --out NEW_DIR [--viewport 390x844] [--text COPY] [--ready SELECTOR] [--spacing] [--reduced] [--in-view SELECTOR] [--trigger SELECTOR --modal SELECTOR] [--flow STEPS.json] [--touch] [--tiles SELECTOR] [--no-audit]';
   if (v.help) { console.log(usage); process.exit(0); }
   if (p.length !== 1 || !v.out) throw Error(usage);
   if (!!v.trigger !== !!v.modal) throw Error('Provide --trigger and --modal together.');
@@ -32,7 +32,7 @@ function options() {
     const [width,height] = s.split('x').map(Number);
     return {width,height};
   });
-  return {...v,sizes,url:target.href};
+  return {...v,audit:!v['no-audit'],sizes,url:target.href};
 }
 
 function measure({required,tiles,audit}) {

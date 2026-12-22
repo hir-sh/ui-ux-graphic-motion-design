@@ -78,10 +78,14 @@ def main():
                 f"{path} is not a check report")
         failures.extend(data["failures"])
         errors.extend(data["errors"])
-        for run in data.get("runs", []):
+        runs = data.get("runs", [])
+        if data.get("tool") == "web-check" and runs and not any(run.get("signals") for run in runs):
+            failures.append("missing audit signals: rerun web-check without --no-audit")
+        for run in runs:
             for signal in run.get("signals", []):
-                if signal.get("flagged") and signal.get("signal") not in disposed:
-                    failures.append("missing audit disposition: " + str(signal.get("signal")))
+                missing = "missing audit disposition: " + str(signal.get("signal"))
+                if signal.get("flagged") and signal.get("signal") not in disposed and missing not in failures:
+                    failures.append(missing)
     previous = [r["findings"] for r in reports[:-1]]
     repeated = bool(issues) and any(reports[-1]["findings"] == f for f in previous)
     if len(reports) == 3:
