@@ -16,9 +16,9 @@ function dependency(name) {
 function options() {
   const str = {type:'string'}, multi = {...str, multiple:true}, flag = {type:'boolean'};
   const {values:v, positionals:p} = parseArgs({allowPositionals:true, options:{
-    out:str, flow:str, touch:flag, tiles:str, 'in-view':multi, trigger:str, modal:str, viewport:multi, text:multi, ready:str, reduced:flag, spacing:flag, help:flag
+    out:str, flow:str, touch:flag, tiles:str, 'in-view':multi, trigger:str, modal:str, viewport:multi, text:multi, ready:str, reduced:flag, spacing:flag, audit:flag, 'no-audit':flag, help:flag
   }});
-  const usage = 'node web-check.cjs FILE_OR_LOCAL_URL --out NEW_DIR [--viewport 390x844] [--text COPY] [--ready SELECTOR] [--spacing] [--reduced] [--in-view SELECTOR] [--trigger SELECTOR --modal SELECTOR] [--flow STEPS.json] [--touch] [--tiles SELECTOR]';
+  const usage = 'node web-check.cjs FILE_OR_LOCAL_URL --out NEW_DIR [--viewport 390x844] [--text COPY] [--ready SELECTOR] [--spacing] [--reduced] [--in-view SELECTOR] [--trigger SELECTOR --modal SELECTOR] [--flow STEPS.json] [--touch] [--tiles SELECTOR] [--no-audit]';
   if (v.help) { console.log(usage); process.exit(0); }
   if (p.length !== 1 || !v.out) throw Error(usage);
   if (!!v.trigger !== !!v.modal) throw Error('Provide --trigger and --modal together.');
@@ -32,10 +32,10 @@ function options() {
     const [width,height] = s.split('x').map(Number);
     return {width,height};
   });
-  return {...v,sizes,url:target.href};
+  return {...v,audit:!v['no-audit'],sizes,url:target.href};
 }
 
-function measure({required,tiles}) {
+function measure({required,tiles,audit}) {
   const norm = s => s.replace(/\s+/g,' ').trim();
   const copy = norm(document.body.innerText);
   const id = el => (el.localName + (el.id ? '#' + el.id : '') + ' ' +
@@ -78,10 +78,89 @@ function measure({required,tiles}) {
     }
     if (!boxes.length) hints.push(['no-tiles-matched',tiles]);
   }
+
+  const signals = [];
+  if (audit) {
+    const els = [...document.body.querySelectorAll('*')].filter(el => el instanceof HTMLElement && visible(el));
+    const directText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    const textEls = els.filter(directText);
+    const add = (signal, items, threshold) => signals.push({signal, count: items.length,
+      flagged: items.length > threshold, examples: [...new Set(items)].slice(0,5)});
+    const distinct = (items, threshold, signal) => add(signal, [...new Set(items)], threshold);
+    distinct(textEls.map(el => Math.round(parseFloat(getComputedStyle(el).fontSize))), 6, 'font-sizes');
+    distinct(textEls.map(el => getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g,'').trim()), 3, 'font-families');
+    distinct(textEls.map(el => getComputedStyle(el).color), 8, 'text-colors');
+    const eyebrows = [];
+    for (const h of document.querySelectorAll('h1,h2,h3')) {
+      const prev = h.previousElementSibling;
+      if (!prev || !visible(prev)) continue;
+      const t = norm(prev.innerText || ''), st = getComputedStyle(prev);
+      if (t && t.length <= 40 && /[A-Z]/.test(t) && t === t.toUpperCase() &&
+          parseFloat(st.fontSize) <= 14) eyebrows.push(id(prev));
+    }
+    add('eyebrow-candidates', eyebrows, 0);
+    const pills = [], cards = [], gradients = [], shadows = [], inert = [], radii = [], gaps = [];
+    const interactive = 'a[href],button,input,select,textarea,[role=button],[role=link],[role=tab],[role=checkbox],[role=switch],[tabindex]';
+    for (const el of els) {
+      const r = el.getBoundingClientRect(), st = getComputedStyle(el);
+      if (r.width < 2 || r.height < 2) continue;
+      const radius = parseFloat(st.borderTopLeftRadius) || 0;
+      if (radius) radii.push(Math.round(radius));
+      for (const g of [st.rowGap, st.columnGap]) { const v = parseFloat(g); if (v) gaps.push(Math.round(v)); }
+      if (radius >= r.height/2 - 1 && r.height <= 36 && norm(el.innerText||'').length <= 30 &&
+          directText(el) && !el.matches(interactive)) pills.push(id(el));
+      const bordered = parseFloat(st.borderTopWidth) > 0 && st.borderTopStyle !== 'none';
+      const filled = st.backgroundColor !== 'rgba(0, 0, 0, 0)' && st.backgroundColor !== 'transparent';
+      if (radius >= 8 && r.width >= 120 && r.height >= 48 && (bordered || st.boxShadow !== 'none') && filled) {
+        let depth = 1, parent = el.parentElement;
+        while (parent) { if (cards.some(c => c.el === parent)) depth++; parent = parent.parentElement; }
+        cards.push({el, depth, label: id(el)});
+      }
+      if (st.backgroundImage.includes('gradient')) gradients.push(id(el));
+      if (st.boxShadow !== 'none') shadows.push(id(el));
+      if ((st.cursor === 'pointer' && !el.matches(interactive)) ||
+          (el.matches('a') && !el.getAttribute('href'))) inert.push(id(el));
+    }
+    add('pill-badges', pills, 6);
+    add('card-like-containers', cards.map(c => c.label), 12);
+    add('nested-cards', cards.filter(c => c.depth >= 3).map(c => c.label + ' depth ' + c.depth), 0);
+    add('gradients', gradients, 3);
+    add('shadowed-elements', shadows, 10);
+    add('inert-affordances', inert, 0);
+    distinct(radii, 6, 'corner-radii');
+    distinct(gaps, 8, 'gap-values');
+    const icons = [...document.querySelectorAll('svg')].filter(el =>
+      el.getAttribute('aria-hidden') === 'true' || (!el.querySelector('title') && el.getAttribute('role') !== 'img'));
+    add('decorative-icons', icons.map(el => id(el.parentElement || el)), 12);
+    const anims = document.getAnimations();
+    add('animations', anims.map(a => a.effect?.target ? id(a.effect.target) : 'unknown'), 20);
+    add('infinite-animations', anims.filter(a =>
+      a.effect?.getComputedTiming().iterations === Infinity)
+      .map(a => a.effect?.target ? id(a.effect.target) : 'unknown'), 0);
+    const nearMiss = [];
+    for (const parent of els) {
+      const kids = [...parent.children].filter(el => el instanceof HTMLElement && visible(el) &&
+        el.getBoundingClientRect().width >= 40);
+      for (let i = 0; i < kids.length; i++) for (let j = i+1; j < kids.length; j++) {
+        const d = Math.abs(kids[i].getBoundingClientRect().left - kids[j].getBoundingClientRect().left);
+        if (d > 0.5 && d <= 4) nearMiss.push(id(kids[i]) + ' vs ' + id(kids[j]) + ' (' + d.toFixed(1) + 'px)');
+      }
+    }
+    add('near-miss-edges', nearMiss, 0);
+    const claims = copy.match(/\d[\d.,]*\s*(%|\+|x\b|×|\/\d)/g) || [];
+    add('numeric-claims', claims, 8);
+    const distorted = [...document.images].filter(img => {
+      if (!img.naturalWidth || !img.naturalHeight) return false;
+      const r = img.getBoundingClientRect(), fit = getComputedStyle(img).objectFit;
+      if (!r.width || !r.height || ['cover','contain','scale-down'].includes(fit)) return false;
+      return Math.abs((r.width/r.height) / (img.naturalWidth/img.naturalHeight) - 1) > 0.02;
+    });
+    add('distorted-images', distorted.map(id), 0);
+  }
   const lazy = [...document.images].filter(el=>el.loading==='lazy' && !el.naturalWidth).length;
   return {boxes,overflowX:Math.max(0,document.documentElement.scrollWidth-document.documentElement.clientWidth),
     missingText:required.filter(s=>!copy.includes(norm(s))),missingImages, lazy,
-    hints:hints.slice(0,60),hintCount:hints.length};
+    hints:hints.slice(0,60),hintCount:hints.length,signals};
 }
 
 async function scan(page,opts,axe,spacing,step=0) {
@@ -91,7 +170,7 @@ async function scan(page,opts,axe,spacing,step=0) {
     await Promise.race([document.fonts.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('Font timeout')),10000))]);
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   });
-  const result = await page.evaluate(measure,{required:step?[]:opts.text||[],tiles:opts.tiles});
+  const result = await page.evaluate(measure,{required:step?[]:opts.text||[],tiles:opts.tiles,audit:!!opts.audit && !spacing && !step});
   const png = tag + '.png';
   await page.screenshot({path:path.join(opts.out,png), fullPage:true, timeout:20000});
   if (!await page.evaluate(()=>!!window.axe?.run)) await page.evaluate(axe.source);
@@ -188,7 +267,7 @@ async function main() {
   const {runs,focus,steps,...summary} = report;
   fs.writeFileSync(path.join(opts.out,'report.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({...summary,screens:runs.length,
-    hints:runs.reduce((n,x)=>n+x.hintCount,0),incomplete:runs.reduce((n,x)=>n+x.incomplete.length,0)},null,2));
+    hints:runs.reduce((n,x)=>n+x.hintCount,0),flaggedSignals:runs.reduce((n,x)=>n+(x.signals||[]).filter(y=>y.flagged).length,0),incomplete:runs.reduce((n,x)=>n+x.incomplete.length,0)},null,2));
   process.exitCode = report.errors.length?2:report.failures.length?1:0;
 }
 main().catch(e=>{console.error(e.message);process.exitCode=2;});
